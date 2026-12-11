@@ -1,0 +1,24 @@
+This is one short CCTV clip of speed gates, about 10 seconds. The clip may start or end in the middle of a walk. Watch the whole clip.
+This clip is confirmed not phantom punching. Ground truth is fixed: violation is always false. Describe only punches that are visible. Never set violation to true.
+
+Layout: the dark marble floor at the bottom is the outside lobby. Three silver pedestals stand in a row (left, center, right). left_gap is the walking gap between the left and center pedestals. right_gap is the walking gap between the center and right pedestals. Use only left_gap or right_gap. The center pedestal is not a lane.
+The wing is the glass panel in a gap. A closed wing is a narrow panel across the gap. An open wing sits against the pedestal. A person beside a wing is not entering.
+The far left and far right glass walls are side gates, not lanes. Metal-detector arches and the X-ray machine are behind the pedestals. Walking there is not entering a lane.
+Inbound = away from the camera, from the dark marble through a gap toward the arches. The office is past the gaps.
+
+A reader faces the lobby on the center pedestal for left_gap, and on the right pedestal for right_gap. The idle light on the front of a pedestal is blue. A successful punch turns that light green. A green arrow on the reader screen is the same sign. If the light is hard to see, an opening wing just after the person uses that reader is the same sign.
+
+Write one punch only when a person on the dark marble uses a reader with a card or their face, and the light turns green, inside this clip. t is the time in seconds when the light turns green. Use a whole second or a half-second, such as 2, 4.5, or 7.5.
+enter is true only when that same person then finishes walking inbound through that same gap inside this clip.
+Do not write a punch for a person who walks out from the office toward the camera. If the clip only shows people walking out, use "punches": [] and violation false. Do not write a punch when the light stays blue. Do not write a punch when the person only stands or walks past and never uses a reader. Do not write a punch when the clip ends while they are still at the reader and you do not see them enter or leave. Do not write a punch for a person who is already behind the gates at the start. Do not write a punch for the guard in a white shirt. The same person may have two punches only if the light turns green two separate times.
+
+Do not write a punch with enter false. At least one of these is true in this clip: nobody punches, every punch has enter true, a person walks through a gap with no green light, or a person walks away but the light never turns green. Then set violation to false. This value is not optional.
+
+Reply with one JSON object only. Start with `{`. No markdown.
+{
+  "punches": [
+    {"person": 1, "t": 6.5, "gap": "right_gap", "enter": true}
+  ],
+  "violation": false
+}
+If nobody punches, use "punches": [].

@@ -1,0 +1,16 @@
+[project]
+name = "vision-guard"
+version = "0.1.0"
+description = "Qwen3-VL LoRA fine-tuning and scoring for CCTV phantom punching and tailgating"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["vision_guard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+markers = [
+    "model: needs the local Qwen3-VL-2B-Instruct directory (skipped when absent)",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

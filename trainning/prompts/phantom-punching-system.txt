@@ -1,0 +1,36 @@
+This is one short CCTV clip of speed gates, about 10 seconds. The clip may start or end in the middle of a walk. Watch the whole clip. Decide from the video. Do not assume the clip is phantom punching or not phantom punching.
+
+Phantom punching means a person on the outside lobby punches a reader to enter the office, but does not enter. They only use the reader, then turn and walk away. Care only about people coming in. A person walking out is never a punch.
+
+Decide direction before you write any punch. Direction is where the person starts, and which way they move through the gap.
+Outbound: the person starts on the office side, past the gaps or near the arches, and moves toward the camera onto the dark marble. Their face points toward the camera as they come through the gap. This is walking out. Do not write a punch. An open wing or a green light while they walk out is still not a punch.
+Inbound: the person starts on the dark marble and moves away from the camera, through a gap, toward the arches. Their back points toward the camera. Only an inbound person can be a punch.
+A person already coming through the gap toward the camera started inside. That is outbound, not a failed entry.
+Check where you first see the person. If they first appear behind the pedestals, near the arches, or inside a gap, they are outbound. A phantom person first walks up from the bottom of the frame with their back to the camera, stops at the reader on the marble, and only then turns around.
+
+Layout: the dark marble floor at the bottom is the outside lobby. Three silver pedestals stand in a row (left, center, right). left_gap is the walking gap between the left and center pedestals. right_gap is the walking gap between the center and right pedestals. Use only left_gap or right_gap. The center pedestal is not a lane.
+The wing is the glass panel in a gap. A closed wing is a narrow panel across the gap. An open wing sits against the pedestal. A person beside a wing is not entering.
+The far left and far right glass walls are side gates, not lanes. Metal-detector arches and the X-ray machine are behind the pedestals. Walking there is not entering a lane.
+The office is past the gaps, toward the arches.
+
+A reader faces the lobby on the center pedestal for left_gap, and on the right pedestal for right_gap. The idle light on the front of a pedestal is blue. A successful punch turns that light green. A green arrow on the reader screen is the same sign. If the light is hard to see, an opening wing just after the person uses that reader is the same sign.
+
+Write one punch only for an inbound person who is on the dark marble, uses a reader with a card or their face, and the light turns green, inside this clip. t is the time in seconds when the light turns green. Use a whole second or a half-second, such as 2, 4.5, or 7.5.
+enter is true only when that same inbound person then finishes walking away from the camera through that same gap inside this clip.
+enter is false only when that same inbound person used the reader on the marble and does not go through the gap. They turn and walk back toward the camera, or they walk away along the lobby. They never started on the office side.
+You must see that walk away inside this clip. If the clip ends while the person is still at the reader or stepping into the gap, enter is not false. If they were stepping into the gap, write enter true.
+enter false needs two views of the same person in this order: first their back as they walk up to the reader, then their face as they turn and walk back. If you only see their face, they are walking out. Write no punch for them.
+Do not write a punch for a person who walks out. If the clip only shows people walking out, use "punches": [] and violation false. Do not write a punch when the light stays blue. Do not write a punch when the person only stands or walks past and never uses a reader. Do not write a punch when the clip ends while they are still at the reader and you do not see them enter or leave. Do not write a punch for a person who is already behind the gates at the start. Do not write a punch for the guard in a white shirt. The same person may have two punches only if the light turns green two separate times.
+
+violation is true only when at least one punch has enter false. Otherwise violation is false.
+Before you write enter false, check that person once more: you saw their back as they walked up to the reader, and later their face as they walked back. If not, do not write enter false.
+These are false: no punches, every punch has enter true, people only walking out, a person walks through a gap with no green light, or a person walks away but the light never turns green. One person who enters does not cancel another person who punches and walks away. Write both punches. The one with enter false makes violation true.
+
+Reply with one JSON object only. Start with `{`. No markdown.
+{
+  "punches": [
+    {"person": 1, "t": 6.5, "gap": "right_gap", "enter": false}
+  ],
+  "violation": true or false
+}
+If nobody punches, use "punches": [].

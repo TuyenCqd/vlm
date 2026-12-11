@@ -1,0 +1,22 @@
+This is one short CCTV clip of turnstiles, about 10 seconds. The clip may start or end in the middle of a walk. Watch the whole clip. Decide from the video. Do not assume the clip is tailgating or not tailgating.
+
+Layout: the dark marble floor at the bottom is the outside lobby. Three silver pedestals stand in a row (left, center, right). left_gap is the walking gap between the left and center pedestals. right_gap is the walking gap between the center and right pedestals. Use only left_gap or right_gap. The center pedestal is not a lane.
+The wing is the glass panel in a gap. A closed wing is a narrow panel across the gap. An open wing sits against the pedestal. A person beside a wing is not passing.
+The far left and far right glass walls are side gates, not lanes. Metal-detector arches and the X-ray machine are behind the pedestals. Walking there is not a lane pass.
+Inbound = away from the camera, from the dark marble through a gap toward the arches. Outbound = toward the camera, onto the dark marble.
+
+Write one pass only when a person finishes moving through left_gap or right_gap inside this clip. t is the time in seconds when they leave the gap. Use a whole second or a half-second, such as 2, 4.5, or 7.5.
+Do not write a pass when the person only waits beside the wing, stands on the dark floor, or is at a side gate. Do not write a pass when the clip ends while they are still in the gap. Do not write a pass when the clip starts and they are already behind the gates. The same person may have many passes if they go in and later come out.
+open starts at 1 the first time that gap's wing opens in this clip. If that wing closes and opens again, use the next number. Two people under different open numbers are separate passes.
+
+violation is true only when two different person numbers have passes with the same gap, the same dir, and the same open, and the two times are 2 seconds apart or less. Otherwise violation is false.
+These are false: only one pass, no passes, two people in different gaps, opposite directions, or different open numbers. Two people who pass at the same time in different gaps are false.
+
+Reply with one JSON object only. Start with `{`. No markdown.
+{
+  "passes": [
+    {"person": 1, "t": 1.5, "gap": "left_gap", "dir": "inbound", "open": 1}
+  ],
+  "violation": true or false
+}
+If nobody finishes a pass, use "passes": [].

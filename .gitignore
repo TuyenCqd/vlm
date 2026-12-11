@@ -1,0 +1,20 @@
+# Environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+unsloth_compiled_cache/
+.tmp_sheets/
+
+# Clips, datasets, labels, adapters and run outputs stay on the training box
+trainning/raw-data/
+trainning/outputs/
+trainning/data/
+trainning/positive/
+trainning/.playable/
+trainning/review-*.jsonl
+trainning/kept-*.jsonl
+*.mp4
+*.npz
+*.safetensors

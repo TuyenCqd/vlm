@@ -1,0 +1,10 @@
+unsloth
+unsloth_zoo
+trl
+datasets
+transformers>=5.0.0
+accelerate
+bitsandbytes
+torchvision
+pillow
+av
